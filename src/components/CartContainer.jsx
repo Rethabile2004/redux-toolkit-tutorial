@@ -2,6 +2,7 @@ import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import CartItem from './CartItem';
 import { clearCart } from '../feature/cart/cartSlice';
+import { openModal } from '../feature/modal/modalSlice';
 
 const CartContainer = () => {
     const { amount, cartItems, total } =
@@ -31,9 +32,12 @@ const CartContainer = () => {
                 <hr />
                 <div className="cart-total">
                     <h4>
-                        total <span>${total}</span>
+                        total <span>${total.toFixed(2)}</span>
                     </h4>
-                    <button className='btn clear-btn' onClick={() => dispatch(clearCart())}>clear cart</button>
+                    <button className='btn clear-btn' onClick={() => {
+                        dispatch(openModal())
+                    }
+                    }>clear cart</button>
                 </div>
             </footer>
         </section>

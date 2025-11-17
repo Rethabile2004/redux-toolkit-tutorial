@@ -4,7 +4,7 @@ import { CartIcon } from '../icons';
 
 const Navbar = () => {
     const { amount } = useSelector((state) => state.cart);
-    console.log(amount);
+    // console.log(amount);
 
     return (
         <nav>

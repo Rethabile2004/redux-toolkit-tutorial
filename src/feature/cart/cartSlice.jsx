@@ -1,11 +1,35 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import cartItems from "../../cartItems";
+
+// const url = 'https://www.course-api.com/react-useReducer-cart-project';
+
 const initialState = {
     total: 0,
     isLoading: true,
     cartItems: cartItems,
     amount: 0
 }
+
+// export const getCartItems = createAsyncThunk('cart/getCartItems', () => {
+//     return fetch(url).then
+// })
+
+// export const getCartItems = createAsyncThunk(
+//   'cart/getCartItems',
+//   async (name, thunkAPI) => {
+//     try {
+//       // console.log(name);
+//       // console.log(thunkAPI);
+//       // console.log(thunkAPI.getState());
+//       // thunkAPI.dispatch(openModal());
+//       const resp = await axios(url);
+
+//       return resp.data;
+//     } catch (error) {
+//       return thunkAPI.rejectWithValue('something went wrong');
+//     }
+//   }
+// );
 
 const cartSlice = createSlice({
     name: 'cart',
@@ -16,7 +40,7 @@ const cartSlice = createSlice({
         },
         removeItem: (state, action) => {
             const itemId = action.payload
-            console.log(itemId);
+            // console.log(itemId);
             state.cartItems = state.cartItems.filter((item) => item.id !== itemId)
         },
         increaseAmount: (state, { payload }) => {
@@ -38,11 +62,11 @@ const cartSlice = createSlice({
                 amount += item.amount
                 total += item.amount * item.price
             });
-            state.amount=amount;
-            state.total=total
+            state.amount = amount;
+            state.total = total
         }
     }
 })
 
-export const { clearCart, removeItem, increaseAmount, decreaseAmount,calculateTotals } = cartSlice.actions
+export const { clearCart, removeItem, increaseAmount, decreaseAmount, calculateTotals } = cartSlice.actions
 export default cartSlice.reducer;
