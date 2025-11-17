@@ -1,12 +1,13 @@
 import React from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import CartItem from './CartItem';
+import { clearCart } from '../feature/cart/cartSlice';
 
 const CartContainer = () => {
     const { amount, cartItems, total } =
         useSelector((state) => state.cart);
-
-    if (amount < 0) {
+    const dispatch = useDispatch();
+    if (amount < 1) {
         return (
             <section className='cart'>
                 <header>
@@ -32,6 +33,7 @@ const CartContainer = () => {
                     <h4>
                         total <span>${total}</span>
                     </h4>
+                    <button className='btn clear-btn' onClick={() => dispatch(clearCart())}>clear cart</button>
                 </div>
             </footer>
         </section>
